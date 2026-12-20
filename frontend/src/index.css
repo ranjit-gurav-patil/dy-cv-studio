@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-white text-midnight dark:bg-[#0B0F1A] dark:text-slate-100;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(101, 88, 245, 0.5);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(226, 232, 240, 0.7);
+}
+.dark .glass-panel {
+  background: rgba(17, 24, 39, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mesh-bg {
+  background-image:
+    radial-gradient(at 15% 15%, rgba(101, 88, 245, 0.14) 0px, transparent 48%),
+    radial-gradient(at 85% 20%, rgba(152, 117, 255, 0.16) 0px, transparent 45%),
+    radial-gradient(at 55% 85%, rgba(56, 189, 248, 0.10) 0px, transparent 50%);
+}
+
+.mesh-dark {
+  background-color: #0B0F1A;
+  background-image:
+    radial-gradient(at 20% 20%, rgba(101, 88, 245, 0.34) 0px, transparent 48%),
+    radial-gradient(at 80% 28%, rgba(152, 117, 255, 0.26) 0px, transparent 45%),
+    radial-gradient(at 50% 92%, rgba(14, 165, 233, 0.18) 0px, transparent 52%),
+    linear-gradient(145deg, #0B0F1A 0%, #111827 52%, #1E1B4B 100%);
+}
+
+.input-field {
+  @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-midnight placeholder:text-slate-400 transition focus:border-indigoBrand focus:outline-none focus:ring-2 focus:ring-indigoBrand/20 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition duration-200 hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-midnight transition hover:border-indigoBrand/40 hover:bg-lavenderSoft/40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .cv-print-area,
+  .cv-print-area * {
+    visibility: visible;
+  }
+  .cv-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    box-shadow: none !important;
+  }
+}
